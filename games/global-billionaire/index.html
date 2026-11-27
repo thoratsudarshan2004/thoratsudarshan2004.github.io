@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Global Billionaire</title>
+  <script>
+    /* The pretty Poppins font is loaded from Google Fonts on the web version only. The Android app has no internet access and uses the phone's own font. */
+    if (!/android_asset/.test(location.href)) {
+      document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
+      document.write('<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">');
+    }
+  </script>
+  <script>
+    /* If something breaks, say so on screen instead of silently freezing. */
+    (function () {
+      function show(text) {
+        if (document.getElementById('crash')) return;
+        function build() {
+          var bar = document.createElement('div');
+          bar.id = 'crash';
+          bar.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;background:#b71c1c;color:#fff;padding:10px 14px;font:600 14px/1.4 system-ui,sans-serif;display:flex;gap:12px;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,.5)';
+          var msg = document.createElement('span');
+          msg.style.flex = '1';
+          msg.textContent = '\u26A0\uFE0F Game mein gadbad hui: ' + text + ' \u2014 page ko Ctrl+F5 dabakar dobara kholo.';
+          var btn = document.createElement('button');
+          btn.textContent = 'Reload';
+          btn.style.cssText = 'font:700 13px system-ui;padding:6px 14px;border:0;border-radius:8px;cursor:pointer';
+          btn.onclick = function () { location.reload(); };
+          bar.appendChild(msg);
+          bar.appendChild(btn);
+          document.body.appendChild(bar);
+        }
+        if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
+      }
+      window.addEventListener('error', function (e) {
+        var t = e.target;
+        if (t && t !== window && t.tagName === 'SCRIPT') { show('file load nahi hui (' + (t.getAttribute('src') || '') + ')'); return; }
+        if (e.message && !/ResizeObserver/.test(e.message)) show(e.message);
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e.reason;
+        if (r && typeof DOMException !== 'undefined' && r instanceof DOMException) return; // e.g. audio not allowed yet
+        show(String((r && r.message) || r));
+      });
+    })();
+    /* Files are loaded with a fresh version number every time, so an old cached copy can never be used. */
+    var GB_Q = /android_asset/.test(location.href) ? '' : '?v=' + Date.now(); // inside the Android app the files are local, no cache-busting needed
+    document.write('<link rel="stylesheet" href="css/style.css' + GB_Q + '">');
+    document.write('<link rel="stylesheet" href="css/board.css' + GB_Q + '">');
+  </script>
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand"><span class="b1">GLOBAL</span> <span class="b2">BILLIONAIRE</span> <span id="timer" class="timer"></span></div>
+    <nav aria-label="Game menu">
+      <button class="btn ghost xs" data-act="music" id="musicBtn" aria-label="Sound on or off">🔊 <span class="lbl">Sound</span></button>
+      <button class="btn ghost xs" data-act="rules" aria-label="Rules">📜 <span class="lbl">Rules</span></button>
+      <button class="btn ghost xs mobile-only" data-act="drawer" aria-label="Bank and log">🏦 <span class="lbl">Bank / Log</span></button>
+      <button class="btn ghost xs" data-act="endGame" aria-label="End the game">🏁 <span class="lbl">End</span></button>
+      <button class="btn ghost xs" data-act="newGame" aria-label="New game">✨ <span class="lbl">New</span></button>
+    </nav>
+  </header>
+
+  <main id="layout">
+    <section id="center-col">
+      <div id="arena">
+        <div class="seat seat-h" id="seat-top" aria-label="Player at the top"></div>
+        <div class="seat seat-v" id="seat-left" aria-label="Player on the left"></div>
+        <div id="stage" aria-label="Game board"></div>
+        <div class="seat seat-v" id="seat-right" aria-label="Player on the right"></div>
+        <div class="seat seat-h" id="seat-bottom" aria-label="Player at the bottom"></div>
+      </div>
+      <div id="fx" aria-hidden="true"></div>
+    </section>
+    <aside id="side" aria-label="Bank and log">
+      <div class="tabs">
+        <button class="tab on" data-act="tab" data-tab="bank">🏦 Bank</button>
+        <button class="tab" data-act="tab" data-tab="manage">🏠 My Cards</button>
+        <button class="tab" data-act="tab" data-tab="log">📒 Log</button>
+      </div>
+      <div id="sidebody"></div>
+    </aside>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <div id="modal" class="hidden"><div id="modalcard" role="dialog"></div></div>
+
+  <script>
+    ['data', 'art', 'credits', 'board', 'music', 'sfx', 'game', 'ui'].forEach(function (name) {
+      document.write('<script src="js/' + name + '.js' + GB_Q + '"><\/script>');
+    });
+  </script>
+</body>
+</html>
