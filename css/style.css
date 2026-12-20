@@ -756,7 +756,8 @@ a.chip--client:hover { transform: scale(1.05); box-shadow: 0 8px 22px rgba(0, 0,
   display: flex; flex-wrap: wrap; gap: 10px;
   margin-top: 18px;
 }
-.card__links a {
+.card__links a,
+.card__links button {
   padding: 7px 13px;
   border-radius: 9999px;
   font-family: var(--font-body);
@@ -767,18 +768,21 @@ a.chip--client:hover { transform: scale(1.05); box-shadow: 0 8px 22px rgba(0, 0,
   border: 1px solid rgba(255, 255, 255, 0.14);
   transition: border-color 0.3s, color 0.3s, transform 0.3s var(--ease-out-expo);
 }
-.card__links a:hover {
+.card__links a:hover,
+.card__links button:hover {
   color: var(--white);
   border-color: rgba(52, 208, 127, 0.55);
   transform: translateY(-1px);
 }
+.card__login { display: inline-flex; margin: 0; }
 .card__phone {
   margin-top: 14px;
   font-family: var(--font-body);
   font-size: 13px;
   color: var(--fog);
 }
-.card__phone a {
+.card__phone a,
+.card__phone span {
   margin-left: 8px;
   color: var(--live);
   font-weight: 600;

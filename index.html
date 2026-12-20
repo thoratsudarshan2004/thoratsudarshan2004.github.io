@@ -351,12 +351,22 @@
           </p>
           <div class="card__links">
             <a href="https://sahyadri.thescaleupmedia.com/" target="_blank" rel="noopener" data-cursor="hover">Live website</a>
-            <a href="https://sahyadri.thescaleupmedia.com/admin" target="_blank" rel="noopener" data-cursor="hover">Admin panel</a>
+            <form class="card__login" method="POST" action="https://sahyadri.thescaleupmedia.com/admin/login" target="_blank">
+              <input type="hidden" name="username" value="admin" />
+              <input type="hidden" name="password" value="Aria@VS6226xmgg" />
+              <button type="submit" data-cursor="hover">Admin panel (Demo login)</button>
+            </form>
             <a href="https://wa.me/917666519607?text=Hi" target="_blank" rel="noopener" data-cursor="hover">WhatsApp bot</a>
           </div>
           <p class="card__phone">
             WhatsApp
             <a href="https://wa.me/917666519607?text=Hi" target="_blank" rel="noopener" data-cursor="hover">+91 76665 19607</a>
+          </p>
+          <p class="card__phone">
+            Demo login
+            <span>admin</span>
+            <span aria-hidden="true">/</span>
+            <span>Aria@VS6226xmgg</span>
           </p>
           <div class="card__tags">
             <span class="tag">Node.js</span><span class="tag">WhatsApp API</span><span class="tag">SQLite</span><span class="tag">Express</span>
