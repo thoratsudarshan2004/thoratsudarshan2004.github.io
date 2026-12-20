@@ -752,6 +752,39 @@ a.chip--client:hover { transform: scale(1.05); box-shadow: 0 8px 22px rgba(0, 0,
   line-height: 1.75;
   color: var(--fog);
 }
+.card__links {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 18px;
+}
+.card__links a {
+  padding: 7px 13px;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: border-color 0.3s, color 0.3s, transform 0.3s var(--ease-out-expo);
+}
+.card__links a:hover {
+  color: var(--white);
+  border-color: rgba(52, 208, 127, 0.55);
+  transform: translateY(-1px);
+}
+.card__phone {
+  margin-top: 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--fog);
+}
+.card__phone a {
+  margin-left: 8px;
+  color: var(--live);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.card__phone a:hover { color: var(--white); }
 .card__tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
 .tag {
   padding: 6px 14px;
